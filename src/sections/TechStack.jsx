@@ -1,0 +1,67 @@
+import React from 'react'                
+import TitleHeader from '../components/TitleHeader'
+import { techStackIcons, techStackImgs } from '../constants/index.js'
+import TechIcon from '../components/Models/TechLogos/TechIcon.jsx'
+import { useGSAP } from '@gsap/react';
+import {gsap } from 'gsap'
+
+
+const TechStack = () => {
+  // Animate the tech cards in the skills section
+  useGSAP(() => {
+    gsap.fromTo(
+      ".tech-card",
+      {
+        // Initial values
+        y: 50, // Move the cards down by 50px
+        opacity: 0, // Set the opacity to 0
+      },
+      {
+        // Final values
+        y: 0, // Move the cards back to the top
+        opacity: 1, // Set the opacity to 1
+        duration: 1, // Duration of the animation
+        ease: "power2.inOut", // Ease of the animation
+        stagger: 0.2, // Stagger the animation by 0.2 seconds
+        scrollTrigger: {
+          trigger: "#skills", 
+          start: "top center", 
+        },
+      }
+    );
+  });
+
+  return (
+    <div id='skills' className='flex-center section-padding'>
+      <div className='w-full h-full md:px-7 px-5'>
+         <TitleHeader
+         title="My Preferred Tech Stack"
+         sub="🤝 The Skills I Bring to the Table"
+         />
+
+         <div className="tech-grid">
+          {techStackIcons.map((techStackIcon) => (
+            <div
+              key={techStackIcon.name}
+              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
+            >
+              <div className="tech-card-animated-bg" />
+              <div className="tech-card-content">
+                <div className="tech-icon-wrapper">
+                  <TechIcon model={techStackIcon} />
+                </div>
+
+                <div className="padding-x w-full">
+                  {/* The p tag contains the name of the tech stack icon. */}
+                  <p>{techStackIcon.name}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>iiihi
+    </div>
+  );
+};
+
+export default TechStack;
