@@ -59,7 +59,7 @@ const TechStack = () => {
             </div>
           ))}
         </div>
-      </div>iiihi
+      </div>
     </div>
   );
 };
